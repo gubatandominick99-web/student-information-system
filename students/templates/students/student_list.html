@@ -1,0 +1,76 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Hunter x Hunter - Student List{% endblock %}
+
+{% block content %}
+    <h1 class="main-title">Student Management System</h1>
+    <p class="sub-title">Hunter x Hunter inspired student records interface</p>
+
+    <h2 class="section-title">Student Records</h2>
+
+    <a href="{% url 'student_create' %}" class="btn btn-add">Add Student</a>
+
+    <div class="toolbar">
+        <input type="text" placeholder="Search name or student ID">
+
+        <select>
+            <option>All courses</option>
+            <option>IT</option>
+            <option>BA</option>
+            <option>Economics</option>
+            <option>Education</option>
+            <option>Criminology</option>
+            <option>Agriculture</option>
+            <option>Civil Engineering</option>
+        </select>
+
+        <select>
+            <option>All year levels</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+        </select>
+
+        <button class="btn btn-filter">Filter</button>
+        <button class="btn btn-clear">Clear</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>First Name</th>
+                <th>Middle Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Year Level</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.first_name }}</td>
+                <td>{{ student.middle_name }}</td>
+                <td>{{ student.last_name }}</td>
+                <td>{{ student.age }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.course }}</td>
+                <td>{{ student.year_level }}</td>
+                <td>
+                    <a href="{% url 'student_update' student.pk %}" class="btn-edit">Edit</a>
+                    <a href="{% url 'student_delete' student.pk %}" class="btn-delete">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9">No student records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

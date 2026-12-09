@@ -1,0 +1,21 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Welcome - Student Information System{% endblock %}
+
+{% block content %}
+<h1 class="main-title">Welcome!</h1>
+<p class="sub-title">Student Information System dashboard</p>
+
+<div class="dashboard-cards">
+    <a class="dashboard-card" href="{% url 'student_list' %}">
+        <h3>Student List</h3>
+        <div class="count">{{ student_count }}</div>
+        <p>View and manage student records</p>
+    </a>
+    <a class="dashboard-card teacher" href="{% url 'teacher_list' %}">
+        <h3>Teacher List</h3>
+        <div class="count">{{ teacher_count }}</div>
+        <p>View and manage teacher records</p>
+    </a>
+</div>
+{% endblock %}
